@@ -38,9 +38,13 @@ It complements Chrome Lighthouse and DevTools rather than replacing their audit 
 
 ## Three dedicated workspaces
 
+*Browser-rendered screenshots of the actual panel HTML and CSS in its initial workspace states. They do not represent completed live audits.*
+
 ### 1. Element Intelligence
 
 Inspect an individual element and review applicable findings, evidence and suggested fixes.
+
+![element workspace](docs/screenshots/element-workspace.png)
 
 
 
@@ -48,11 +52,15 @@ Inspect an individual element and review applicable findings, evidence and sugge
 
 Import Lighthouse JSON, interpret reported metrics and investigate prioritized findings. Compare baseline and after-fix reports using comparable settings.
 
+![lighthouse workspace](docs/screenshots/lighthouse-workspace.png)
+
 
 
 ### 3. Live Page Intelligence
 
 Manually scan the current page without importing a Lighthouse report. Filter findings by module or priority, inspect evidence and open fix guides.
+
+![live workspace](docs/screenshots/live-workspace.png)
 
 
 
