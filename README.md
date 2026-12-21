@@ -12,7 +12,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Privacy](https://img.shields.io/badge/Privacy-Local_First-16A34A)
 
-[Features](#features) · [Installation](#installation) · [How to use](#how-to-use) · [Privacy](#privacy--security)
+[Latest release](https://github.com/nnnirajn/devInspect/releases/tag/v0.14.0) · [Features](#features) · [Installation](#installation) · [How to use](#how-to-use) · [Privacy](#privacy--security)
 
 </div>
 
@@ -66,12 +66,18 @@ Manually scan the current page without importing a Lighthouse report. Filter fin
 
 ## Installation
 
-1. Clone or download this repository.
-2. Open `chrome://extensions` in Google Chrome.
+**[Download DevInspect v0.14.0](https://github.com/nnnirajn/devInspect/releases/tag/v0.14.0)** — free, open-source developer preview. DevInspect is currently distributed via GitHub, not the Chrome Web Store.
+
+1. Visit the release page above and download GitHub's automatically generated **Source code (zip)**. Extract it on your desktop, or clone the repository and check out the `v0.14.0` tag.
+2. Open `chrome://extensions` in desktop Google Chrome.
 3. Enable **Developer mode**.
-4. Click **Load unpacked** and select the directory containing `manifest.json`.
-5. Open a normal HTTP(S) website and launch DevTools.
+4. Click **Load unpacked** and select the extracted directory containing `manifest.json`.
+5. Open a normal HTTP(S) webpage and launch DevTools (F12 or Inspect from the context menu).
 6. Select **DevInspect** (check the overflow menu if necessary).
+
+For updates, download the next release, extract it, and load the new folder (or replace the files in your existing unpacked folder and click Reload). Reopen DevTools after updating. Unpacked installations do not update automatically.
+
+If the panel is missing, check that the extension is enabled, close and reopen DevTools, and try a normal HTTP(S) webpage. Some managed browsers may restrict unpacked extensions.
 
 ## How to use
 
@@ -118,7 +124,7 @@ Requires Node.js 18 or later.
 node --test tests/*.test.mjs
 ```
 
-Automated tests cover rule logic, evidence handling, report import/export and mocked DevTools workflows. Real Chrome integration and manual accessibility checks remain important before release.
+Automated tests cover rule logic, evidence handling, report import/export and mocked DevTools workflows. All 78 automated tests passed against the tagged v0.14.0 source on Node.js 24. These tests do not replace real Chrome integration or manual accessibility validation. See [QA checklist](QA.md) and [UI QA checklist](UI-QA.md) for outstanding verification.
 
 ## License
 
