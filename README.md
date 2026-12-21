@@ -9,6 +9,7 @@
 ![Chrome](https://img.shields.io/badge/Chrome-DevTools-4285F4?logo=googlechrome&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?logo=javascript&logoColor=black)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-2563EB)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Privacy](https://img.shields.io/badge/Privacy-Local_First-16A34A)
 
 [Features](#features) · [Installation](#installation) · [How to use](#how-to-use) · [Privacy](#privacy--security)
@@ -110,6 +111,10 @@ node --test tests/*.test.mjs
 ```
 
 Automated tests cover rule logic, evidence handling, report import/export and mocked DevTools workflows. Real Chrome integration and manual accessibility checks remain important before release.
+
+## License
+
+Distributed under the [MIT License](LICENSE).
 
 ## Limitations
 
