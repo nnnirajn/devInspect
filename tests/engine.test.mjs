@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {cleanSnapshot,analyze,compare} from '../src/engine.mjs';
+import {importReport} from '../src/lighthouse.mjs';
+const snap=(element={})=>cleanSnapshot({page:{title:'Test',url:'https://example.com/page?secret=1#private'},element:{tag:'img',selector:'html:nth-child(1) > img:nth-child(1)',epoch:10,id:'hero',altPresent:false,widthAttr:false,heightAttr:false,imageBroken:true,...element}});
+test('known findings and privacy bounds',()=>{let s=snap();assert.equal(s.page.url,'https://example.com/page');assert.deepEqual(analyze(s).issues.map(i=>i.id),['image-alt','image-size','broken-image']);});
+test('decorative alt is review not failure',()=>{let result=analyze(snap({altPresent:true,altEmpty:true,widthAttr:true,heightAttr:true,imageBroken:false}));assert.equal(result.issues.length,1);assert.equal(result.issues[0].severity,'Review');});
+test('comparison checks same document and rule',()=>{let a=snap(),b=snap({altPresent:true});let c=compare({snapshot:a,result:analyze(a)},{snapshot:b,result:analyze(b)});assert.equal(c[0].status,'Condition no longer detected');assert.equal(compare({snapshot:a,result:analyze(a)},{snapshot:snap({epoch:11}),result:analyze(b)}),null);});
+test('malicious page data is type checked',()=>{let s=snap({altPresent:'false',text:{html:'<script>'},tag:'a',targetBlank:true,opener:true});assert.equal(s.element.text,'');assert.equal(s.element.altPresent,null);assert.equal(analyze(s).issues[0].id,'link-opener');});
+test('import source and ignore passing/manual audits',()=>{let r=importReport({lighthouseVersion:'12.0',categories:{performance:{auditRefs:[{id:'largest-contentful-paint'},{id:'pass'},{id:'manual'}]}},audits:{'largest-contentful-paint':{title:'LCP',score:.3,displayValue:'4.2 s'},pass:{score:1},manual:{score:0,scoreDisplayMode:'manual'}}});assert.equal(r.findings.length,1);assert.equal(r.findings[0].source,'Lighthouse 12.0');assert.match(r.findings[0].fix,/LCP element/);});
+test('reject invalid report',()=>assert.throws(()=>importReport({audits:{}})));

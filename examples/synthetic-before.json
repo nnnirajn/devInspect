@@ -1,0 +1,212 @@
+{
+  "lighthouseVersion": "13.0.1",
+  "requestedUrl": "https://example.com/demo",
+  "finalDisplayedUrl": "https://example.com/demo",
+  "gatherMode": "navigation",
+  "configSettings": {
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "cpuSlowdownMultiplier": 4
+    },
+    "screenEmulation": {
+      "mobile": true,
+      "width": 412,
+      "height": 823,
+      "deviceScaleFactor": 1.75
+    },
+    "disableStorageReset": false
+  },
+  "categories": {
+    "performance": {
+      "auditRefs": [
+        {
+          "id": "largest-contentful-paint"
+        },
+        {
+          "id": "cumulative-layout-shift"
+        },
+        {
+          "id": "cache-insight"
+        },
+        {
+          "id": "image-delivery-insight"
+        },
+        {
+          "id": "lcp-breakdown-insight"
+        },
+        {
+          "id": "lcp-discovery-insight"
+        },
+        {
+          "id": "cls-culprits-insight"
+        }
+      ]
+    }
+  },
+  "audits": {
+    "largest-contentful-paint": {
+      "title": "Largest Contentful Paint",
+      "numericValue": 4200,
+      "numericUnit": "millisecond",
+      "score": 0.3,
+      "scoreDisplayMode": "numeric"
+    },
+    "cumulative-layout-shift": {
+      "title": "Cumulative Layout Shift",
+      "numericValue": 0.081,
+      "numericUnit": "unitless",
+      "score": 0.84,
+      "scoreDisplayMode": "numeric"
+    },
+    "cache-insight": {
+      "title": "Use efficient cache lifetimes",
+      "score": 0.1,
+      "details": {
+        "type": "table",
+        "overallSavingsBytes": 30000000,
+        "items": [
+          {
+            "url": "https://example.com/hero.webp",
+            "cacheLifetimeMs": 3600000,
+            "totalBytes": 32000000,
+            "wastedBytes": 30000000
+          }
+        ]
+      }
+    },
+    "image-delivery-insight": {
+      "title": "Improve image delivery",
+      "score": 0.2,
+      "details": {
+        "type": "table",
+        "overallSavingsBytes": 29000000,
+        "items": [
+          {
+            "url": "https://example.com/hero.webp",
+            "node": {
+              "selector": "main > img"
+            },
+            "totalBytes": 32000000,
+            "wastedBytes": 29000000,
+            "subItems": {
+              "items": [
+                {
+                  "reason": "Synthetic sample: resize and compress the source."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "lcp-breakdown-insight": {
+      "title": "LCP breakdown (synthetic)",
+      "score": null,
+      "scoreDisplayMode": "informative",
+      "details": {
+        "type": "list",
+        "items": [
+          {
+            "type": "table",
+            "headings": [
+              {
+                "key": "phase",
+                "valueType": "text"
+              },
+              {
+                "key": "timing",
+                "valueType": "ms"
+              }
+            ],
+            "items": [
+              {
+                "phase": "Time to first byte",
+                "timing": 400
+              },
+              {
+                "phase": "Resource load delay",
+                "timing": 850
+              },
+              {
+                "phase": "Resource load duration",
+                "timing": 2400
+              },
+              {
+                "phase": "Element render delay",
+                "timing": 550
+              }
+            ]
+          },
+          {
+            "type": "node",
+            "selector": "main > img",
+            "nodeLabel": "Synthetic hero image"
+          }
+        ]
+      }
+    },
+    "lcp-discovery-insight": {
+      "title": "LCP discovery (synthetic)",
+      "score": null,
+      "scoreDisplayMode": "informative",
+      "details": {
+        "type": "list",
+        "items": [
+          {
+            "type": "checklist",
+            "items": {
+              "priority": {
+                "label": "Priority hint applied",
+                "value": false
+              },
+              "lazy": {
+                "label": "Not lazy loaded",
+                "value": true
+              }
+            }
+          },
+          {
+            "type": "table",
+            "items": [
+              {
+                "url": "https://example.com/hero.webp",
+                "node": {
+                  "selector": "main > img"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "cls-culprits-insight": {
+      "title": "Layout shift culprits (synthetic)",
+      "score": null,
+      "scoreDisplayMode": "informative",
+      "details": {
+        "type": "table",
+        "items": [
+          {
+            "node": {
+              "selector": "main > div"
+            },
+            "score": 0.02,
+            "subItems": {
+              "items": [
+                {
+                  "node": {
+                    "selector": "main > img"
+                  },
+                  "reason": "Illustrative contributor only"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

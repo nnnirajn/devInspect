@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'">
+<title>DevInspect Security and Technical test fixture</title>
+<style>body{font-family:system-ui,sans-serif;margin:24px}section{margin-block:24px}iframe{width:300px;height:70px}</style>
+</head>
+<body>
+<h1>Local test fixture</h1>
+<p>This page deliberately contains security and technical markup review candidates. Do not enter any real credentials. Do not submit any form. The page contains no external scripts or loaded external resources.</p>
+<section>
+  <h2>Security markup samples</h2>
+  <form method="get" onsubmit="return false;">
+    <label for="dummy-pass">Dummy password field (leave empty)</label>
+    <input id="dummy-pass" type="password" name="test-password" autocomplete="off">
+    <button type="button">Demonstration only</button>
+  </form>
+  <iframe title="Static local example" sandbox="allow-scripts allow-same-origin" srcdoc="<p>Static fixture, no script.</p>"></iframe>
+  <p><a href="#technical" target="_blank" rel="opener" referrerpolicy="unsafe-url">Sample link (do not navigate)</a></p>
+</section>
+<section id="technical">
+  <h2>Technical markup samples</h2>
+  <p id="duplicate">First intentionally duplicated ID.</p>
+  <p id="duplicate">Second intentionally duplicated ID.</p>
+  <label for="example-field">Test field</label>
+  <input id="example-field" type="unknown-type" list="missing-list">
+  <button type="button" popovertarget="missing-popover">Missing popover target</button>
+  <img alt="Intentional missing source" loading="unknown">
+  <center>Obsolete markup example</center>
+  <demo-not-registered>Unregistered custom-element sample</demo-not-registered>
+</section>
+</body>
+</html>

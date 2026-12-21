@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevInspect performance test fixture</title>
+<link rel="stylesheet" href="performance-assets/demo.css">
+<link rel="stylesheet" href="performance-assets/demo.css">
+<script src="performance-assets/demo.js"></script>
+<script src="performance-assets/demo.js" defer></script>
+<link rel="preload" href="performance-assets/demo.css">
+</head>
+<body>
+<h1>DevInspect performance test fixture</h1>
+<p>This local page deliberately has duplicate assets and loading hints. No external service is involved. Scroll to the top before scanning.</p>
+<img src="performance-assets/large.png" width="2400" height="1200" loading="lazy" fetchpriority="low" alt="Pale blue test image">
+<div class="demo-space"></div>
+<img src="performance-assets/large.png" width="2400" height="1200" alt="Pale blue test image">
+</body>
+</html>

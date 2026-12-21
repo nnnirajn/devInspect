@@ -1,0 +1,208 @@
+{
+  "method": "Node VM with deterministic mock DOM and clock; excludes real browser geometry and DevTools UI; normalization uses v0.13.0 for both versions",
+  "node": "v24.24.0",
+  "runs": 15,
+  "warmups": 3,
+  "outcomes": [
+    {
+      "version": "0.12.0",
+      "nodesInFixture": 351,
+      "runs": 15,
+      "baseNodesRange": [
+        351,
+        351
+      ],
+      "partialTraversalRuns": 0,
+      "vmEvaluationMs": {
+        "median": 13.59,
+        "p95": 27.62,
+        "max": 27.62
+      },
+      "normalizationMs": {
+        "median": 0.72,
+        "p95": 1.88,
+        "max": 1.88
+      },
+      "pageSideMeasuredMs": null,
+      "maxStyleReads": 85,
+      "maxRectReads": 35
+    },
+    {
+      "version": "0.13.0",
+      "nodesInFixture": 351,
+      "runs": 15,
+      "baseNodesRange": [
+        351,
+        351
+      ],
+      "partialTraversalRuns": 0,
+      "vmEvaluationMs": {
+        "median": 15.04,
+        "p95": 28.44,
+        "max": 28.44
+      },
+      "normalizationMs": {
+        "median": 0.66,
+        "p95": 1.55,
+        "max": 1.55
+      },
+      "pageSideMeasuredMs": {
+        "median": 14.94,
+        "p95": 28.23,
+        "max": 28.23
+      },
+      "maxStyleReads": 85,
+      "maxRectReads": 35
+    },
+    {
+      "version": "0.12.0",
+      "nodesInFixture": 1500,
+      "runs": 15,
+      "baseNodesRange": [
+        1500,
+        1500
+      ],
+      "partialTraversalRuns": 0,
+      "vmEvaluationMs": {
+        "median": 39.97,
+        "p95": 58.65,
+        "max": 58.65
+      },
+      "normalizationMs": {
+        "median": 0.65,
+        "p95": 1.01,
+        "max": 1.01
+      },
+      "pageSideMeasuredMs": null,
+      "maxStyleReads": 254,
+      "maxRectReads": 60
+    },
+    {
+      "version": "0.13.0",
+      "nodesInFixture": 1500,
+      "runs": 15,
+      "baseNodesRange": [
+        1500,
+        1500
+      ],
+      "partialTraversalRuns": 0,
+      "vmEvaluationMs": {
+        "median": 40.06,
+        "p95": 54.19,
+        "max": 54.19
+      },
+      "normalizationMs": {
+        "median": 0.89,
+        "p95": 1.03,
+        "max": 1.03
+      },
+      "pageSideMeasuredMs": {
+        "median": 39.98,
+        "p95": 53.96,
+        "max": 53.96
+      },
+      "maxStyleReads": 254,
+      "maxRectReads": 60
+    },
+    {
+      "version": "0.12.0",
+      "nodesInFixture": 4000,
+      "runs": 15,
+      "baseNodesRange": [
+        2500,
+        2500
+      ],
+      "partialTraversalRuns": 15,
+      "vmEvaluationMs": {
+        "median": 100.42,
+        "p95": 158.74,
+        "max": 158.74
+      },
+      "normalizationMs": {
+        "median": 0.68,
+        "p95": 1.01,
+        "max": 1.01
+      },
+      "pageSideMeasuredMs": null,
+      "maxStyleReads": 254,
+      "maxRectReads": 60
+    },
+    {
+      "version": "0.13.0",
+      "nodesInFixture": 4000,
+      "runs": 15,
+      "baseNodesRange": [
+        2500,
+        2500
+      ],
+      "partialTraversalRuns": 15,
+      "vmEvaluationMs": {
+        "median": 91.75,
+        "p95": 114.23,
+        "max": 114.23
+      },
+      "normalizationMs": {
+        "median": 0.73,
+        "p95": 1.2,
+        "max": 1.2
+      },
+      "pageSideMeasuredMs": {
+        "median": 91.64,
+        "p95": 113.83,
+        "max": 113.83
+      },
+      "maxStyleReads": 254,
+      "maxRectReads": 60
+    },
+    {
+      "version": "0.12.0",
+      "nodesInFixture": 6000,
+      "runs": 15,
+      "baseNodesRange": [
+        2500,
+        2500
+      ],
+      "partialTraversalRuns": 15,
+      "vmEvaluationMs": {
+        "median": 88.3,
+        "p95": 143.59,
+        "max": 143.59
+      },
+      "normalizationMs": {
+        "median": 0.7,
+        "p95": 1.11,
+        "max": 1.11
+      },
+      "pageSideMeasuredMs": null,
+      "maxStyleReads": 254,
+      "maxRectReads": 60
+    },
+    {
+      "version": "0.13.0",
+      "nodesInFixture": 6000,
+      "runs": 15,
+      "baseNodesRange": [
+        2500,
+        2500
+      ],
+      "partialTraversalRuns": 15,
+      "vmEvaluationMs": {
+        "median": 96,
+        "p95": 115.83,
+        "max": 115.83
+      },
+      "normalizationMs": {
+        "median": 0.72,
+        "p95": 1.07,
+        "max": 1.07
+      },
+      "pageSideMeasuredMs": {
+        "median": 95.9,
+        "p95": 115.7,
+        "max": 115.7
+      },
+      "maxStyleReads": 254,
+      "maxRectReads": 60
+    }
+  ]
+}

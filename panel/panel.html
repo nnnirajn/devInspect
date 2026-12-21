@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>DevInspect</title>
+ <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><span class="brand-mark" aria-hidden="true">D</span><div><strong>DevInspect</strong><small>Developer Intelligence Layer</small></div></div>
+ <div class="topbar-actions"><label for="theme-choice" class="sr-only">Color theme</label><select id="theme-choice" class="theme-choice"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select><span class="version">v0.14.0</span></div>
+</header>
+<main>
+ <section class="target" aria-label="Inspected page">
+  <div class="target-copy"><h1 id="page-title">Inspected page</h1><p id="page-url" class="page-url"></p></div>
+  <button id="refresh" class="secondary">Refresh page info</button>
+ </section>
+ <div class="tabs" role="tablist" aria-label="Workspace">
+  <button class="tab" role="tab" aria-selected="true" aria-controls="element-view" tabindex="0" id="element-tab" aria-label="Element intelligence">Element <span>intelligence</span></button>
+  <button class="tab" role="tab" aria-selected="false" aria-controls="report-view" tabindex="-1" id="report-tab" aria-label="Lighthouse intelligence">Lighthouse <span>intelligence</span></button>
+  <button class="tab" role="tab" aria-selected="false" aria-controls="live-view" tabindex="-1" id="live-tab" aria-label="Live page intelligence">Live page <span>intelligence</span></button>
+ </div>
+ <p id="status" role="status" class="status">Select an element in Elements, then analyze it here.</p>
+ <section id="element-view" role="tabpanel" aria-labelledby="element-tab" tabindex="0">
+  <div class="panel">
+   <div class="heading"><div><h2>Selected element</h2><p class="muted">Read-only snapshot from Chrome Elements.</p></div><button id="analyze" class="primary">Analyze selected element</button></div>
+   <div id="element-empty" class="empty"><strong>No element analyzed</strong><p>Select an HTML element in Chrome Elements, then click Analyze selected element.</p></div>
+   <div id="element-details" hidden>
+    <div class="element-title"><span class="tag" id="element-tag"></span><code id="element-selector"></code></div>
+    <dl class="element-data"><dt>ID</dt><dd id="element-id"></dd><dt>Classes</dt><dd id="element-classes"></dd><dt>Text preview</dt><dd id="element-text"></dd><dt>Dimensions</dt><dd id="element-size"></dd></dl>
+   </div>
+   <div id="comparison-area" hidden><h3>Verification</h3><p class="muted">Recheck the same element after your manual fix. This compares observed conditions, not full accessibility or performance outcomes.</p><div id="comparison"></div></div>
+  </div>
+  <div id="default-issues-slot">
+   <section id="investigation-panel" class="panel issues" aria-labelledby="investigation-title">
+    <div class="heading"><div><h2 id="investigation-title" tabindex="-1">Investigation</h2><p id="summary" class="muted">No analysis yet.</p></div></div>
+    <details id="scan-details" class="scan-details" hidden><summary>Scan details</summary><p id="scan-details-copy" class="muted"></p></details>
+    <details class="simple-details export-panel" id="export-panel" hidden><summary>Export report</summary><label class="fix-check"><input type="checkbox" id="export-evidence"><span>Include evidence paths and selectors</span></label><p class="muted">Active analysis only. Local download; review sensitive content before sharing.</p><div class="export-actions"><button id="export-html" class="secondary">Export HTML</button><button id="export-json" class="secondary">Export JSON</button></div><p id="export-status" role="status" class="muted"></p></details>
+    <div id="filter-controls" class="filter-controls" hidden>
+     <div id="module-summary" class="counts" aria-label="Finding modules"></div>
+     <div class="filters">
+      <label class="filter">Module <select id="filter"><option>All</option><option>SEO</option><option>Performance</option><option>Accessibility</option><option>Technical</option><option>Security</option></select></label>
+      <label class="filter">Priority <select id="priority"><option>All</option><option>High</option><option>Medium</option><option>Review</option></select></label>
+      <label class="filter search-filter">Search <input id="finding-search" type="search" placeholder="Find an issue"></label>
+     </div>
+     <div class="filter-footer"><p id="filter-result" role="status" class="muted"></p><button id="reset-filters" class="text-button" hidden>Reset filters</button></div>
+    </div>
+    <div id="findings" class="findings"></div>
+    <div id="live-clues" hidden></div><div id="a11y-review" hidden></div><div id="seo-review" hidden></div><div id="performance-review" hidden></div><div id="security-review" hidden></div><div id="technical-review" hidden></div>
+    <div id="report-extras" hidden><div id="additional-evidence"></div><div id="report-comparison" class="comparison-inline" hidden><h3>Before / after comparison</h3><p id="comparison-status" class="muted"></p><div id="report-changes"></div></div></div>
+
+   </section>
+  </div>
+ </section>
+ <section id="report-view" role="tabpanel" aria-labelledby="report-tab" tabindex="0" hidden>
+  <div class="panel">
+   <div class="heading"><div><h2>Import Lighthouse reports</h2><p class="muted">Run Chrome Lighthouse, save as JSON, then select the report.</p></div></div>
+   <div class="file-grid">
+    <div class="file-box"><label for="report-file" class="file-label">Baseline report</label><input id="report-file" type="file" accept=".json,application/json" aria-describedby="report-info"><p id="report-info" class="muted" aria-live="polite">No imported report. Maximum 5 MB.</p><button id="clear-report" class="secondary" disabled>Clear baseline</button></div>
+    <div class="file-box"><label for="after-file" class="file-label">After fix <span class="muted">(optional)</span></label><input id="after-file" type="file" accept=".json,application/json" aria-describedby="after-info"><p id="after-info" class="muted" aria-live="polite">Import a second report to compare. Maximum 5 MB.</p><button id="clear-after" class="secondary" disabled>Clear after</button></div>
+   </div>
+  </div>
+  <div id="metrics-panel" class="panel" hidden>
+   <div class="heading"><div><h2>Reported performance metrics</h2><p class="muted">Lighthouse lab measurements, not real-user field CWV.</p></div><label class="filter compact-filter">View <select id="report-choice"><option value="before" selected>Baseline</option><option value="after" disabled>After fix</option></select></label></div>
+   <p id="report-context" class="context-line muted"></p><div id="metrics" class="metric-grid"></div>
+  </div>
+  <div id="report-issues-slot"></div>
+ </section>
+ <section id="live-view" role="tabpanel" aria-labelledby="live-tab" tabindex="0" hidden>
+  <div class="panel live-panel">
+   <div class="heading"><div><h2>Live page intelligence</h2><p class="muted">Manual snapshot of the current page. Not a complete audit or live CWV measurement.</p></div><button id="scan-live" class="primary">Scan live page</button></div>
+   <p id="live-status" role="status" class="muted">Run a scan to inspect the current page. No extra requests or automatic changes.</p>
+   <div id="live-output" hidden>
+    <dl class="scan-stats">
+     <div><dt>Elements visited</dt><dd id="scan-elements">—</dd></div>
+     <div><dt>Scan work</dt><dd id="scan-duration">—</dd></div>
+     <div><dt>Base traversal</dt><dd id="scan-traversal">—</dd></div>
+    </dl>
+    <p class="muted scan-caption">Page-side scan time, not website load time.</p>
+    <div id="live-modules" class="live-modules" role="group" aria-label="Live finding filters"></div>
+    <p class="muted scan-caption">Select a module to filter problems. Shared findings may appear in multiple modules.</p>
+    <details id="live-inventory" class="scan-details"><summary>Page inventory &amp; metadata</summary><div id="live-summary"></div></details>
+   </div>
+  </div>
+  <div id="live-issues-slot"></div>
+ </section>
+ <section id="fix-panel" class="panel" aria-labelledby="fix-title" hidden>
+  <div class="heading"><div><h2 id="fix-title" tabindex="-1">Fix intelligence</h2><p id="fix-intro" class="muted"></p></div><button id="back-to-findings" class="secondary">Back to findings</button></div>
+  <div class="fix-controls"><label for="fix-choice">Choose finding</label><select id="fix-choice"></select><label for="fix-stack">Your project stack</label><select id="fix-stack"></select></div>
+  <div id="fix-content"></div>
+ </section>
+ <footer>Local only · No tracking · No automatic page changes</footer>
+</main>
+<script type="module" src="panel.js"></script>
+</body>
+</html>

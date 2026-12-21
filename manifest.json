@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "DevInspect",
+  "version": "0.14.0",
+  "description": "A developer intelligence layer inside Chrome DevTools.",
+  "devtools_page": "devtools/devtools.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'none'; base-uri 'none'"
+  }
+}
