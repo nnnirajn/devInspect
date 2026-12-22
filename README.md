@@ -12,7 +12,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Privacy](https://img.shields.io/badge/Privacy-Local_First-16A34A)
 
-[Latest release](https://github.com/nnnirajn/devInspect/releases/tag/v0.14.0) · [Features](#features) · [Installation](#installation) · [How to use](#how-to-use) · [Privacy](#privacy--security)
+[Website](https://nnnirajn.github.io/devInspect/) · [User guide](https://nnnirajn.github.io/devInspect/guide.html) · [Practice demo](https://nnnirajn.github.io/devInspect/demo.html) · [Latest release](https://github.com/nnnirajn/devInspect/releases/tag/v0.14.0) · [Features](#features) · [Installation](#installation) · [How to use](#how-to-use) · [Privacy](#privacy--security)
 
 </div>
 
