@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A safe practice page for learning how to use DevInspect live page intelligence with intentional sample markup issues.">
+<meta name="theme-color" content="#f6f8fc">
+<title>DevInspect Practice Demo — Scan, fix and compare</title>
+<link rel="canonical" href="https://nnnirajn.github.io/devInspect/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DevInspect Practice Demo — Scan, fix and compare">
+<meta property="og:description" content="A safe practice page for learning how to use DevInspect live page intelligence with intentional sample markup issues.">
+<meta property="og:url" content="https://nnnirajn.github.io/devInspect/demo.html">
+<meta property="og:image" content="https://nnnirajn.github.io/devInspect/screenshots/element-workspace.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="./assets/site.css">
+<script src="./assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell header-inner">
+<a class="brand" href="./" aria-label="DevInspect home"><span class="brand-mark" aria-hidden="true">D</span>DevInspect</a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" class="nav" aria-label="Main navigation"><a href="./#features">Features</a><a href="./#workspaces">Workspaces</a><a href="./guide.html">Install & guide</a><a href="./demo.html" aria-current="page">Practice demo</a><a class="gh" href="https://github.com/nnnirajn/devInspect">GitHub <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main"><section class="page-intro"><div class="shell"><span class="eyebrow">Practice demo</span><h1>Scan. Fix.<br><span class="accent">Compare.</span></h1><p class="lead">This page contains intentionally introduced, harmless markup issues for learning. Scan it with your installed DevInspect extension, apply the demo fixes and scan again.</p><div class="actions"><a class="btn primary" href="./guide.html#install">Install DevInspect</a><a class="btn secondary" href="./guide.html#live">Live scan instructions</a></div></div></section>
+<div class="shell demo-grid">
+<section class="demo-controls" aria-labelledby="demo-steps"><h2 id="demo-steps">Run your own audit</h2><ol class="steps"><li><span><strong>Open Chrome DevTools.</strong> On this page, press F12 or right-click → Inspect.</span></li><li><span><strong>Open DevInspect.</strong> Select Live page intelligence, then Scan live page.</span></li><li><span><strong>Inspect the findings.</strong> Try SEO and Technical modules; examine evidence.</span></li><li><span><strong>Apply sample fixes.</strong> Use the button below, then run a new scan and compare.</span></li></ol><div class="actions"><button type="button" class="btn primary" id="repair-fixture">Apply sample fixes</button><button type="button" class="btn secondary" id="reset-fixture">Reset practice</button></div><div id="demo-message" class="status" role="status"></div><p>These buttons change only this demo's fixture. DevInspect itself never changes the inspected page.</p><noscript><p class="noscript">Enable JavaScript to toggle the practice issues.</p></noscript></section>
+<section class="demo-preview" aria-labelledby="fixture-title"><h2 id="fixture-title">Practice fixture</h2><div class="demo-state" id="demo-state">Loading practice fixture…</div><p>Findings depend on the real page, browser and scan settings. Look for these examples:</p><ul class="checklist"><li>Missing or empty description metadata</li><li>Missing canonical markup</li><li>Duplicate element IDs</li><li>A skipped heading level and small target</li></ul><div class="fixture" id="fixture"><h3>Sample project cards</h3><h4 id="fixture-heading">Featured projects</h4><div id="fixture-first" class="mini-card"><strong>Project Alpha</strong><p>A sample content card for the technical scan.</p></div><div id="fixture-second" class="mini-card"><strong>Project Beta</strong><p>Compare markup before and after the demo fix.</p></div><button type="button" id="fixture-button" class="mini-btn" aria-controls="fixture-note" aria-expanded="false">Details</button><p id="fixture-note" hidden>This is a genuine small button target used for practice.</p></div><p class="caption">This is an intentional test fixture, not a real report or a compliance result. Other findings may remain after the sample fixes.</p></section>
+</div><section class="shell demo-help"><div class="cta"><div><h2>Explore the other workspaces.</h2><p>Select one of the fixture cards in Elements for an element analysis, or record a Lighthouse JSON report and import it into DevInspect.</p></div><a class="btn" href="./guide.html#element">View all workflows ↗</a></div></section></main>
+<footer class="footer"><div class="shell footer-inner"><div><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">D</span>DevInspect</a><p>Made for developers by Niraj Narkhede. MIT licensed.</p></div><nav class="footer-links" aria-label="Footer navigation"><a href="./guide.html">Documentation</a><a href="https://github.com/nnnirajn/devInspect/releases/tag/v0.14.0">Release</a><a href="https://github.com/nnnirajn/devInspect/issues">Report an issue</a><a href="https://github.com/nnnirajn/devInspect/blob/main/LICENSE">License</a></nav></div></footer>
+</body></html>
